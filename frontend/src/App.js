@@ -338,7 +338,7 @@ const Portfolio = () => {
       technologies: ["Angular", "Node.js", "PostgreSQL", "Java21 SpringBoot"],
       period: "January 2026",
       type: "Full Stack Application",
-      liveLink: "https://https://generousgiversfamily.netlify.app",
+      liveLink: "https://generousgiversfamily.netlify.app",
       githubLink: "#"
     },
     {
