@@ -19,10 +19,8 @@ const Portfolio = () => {
   
   // Memoize titles array to prevent useEffect dependency issues
   const titles = useMemo(() => [
-    "Full Stack Developer",
-    "Software Developer",
-    "Frontend Specialist",
-    "Backend Developer",
+    "Frontend Software Developer",
+    "Backend Software Developer",
     "Cybersecurity Enthusiast"
   ], []);
   
@@ -141,7 +139,7 @@ const Portfolio = () => {
   // Dynamic page title based on active section
   useEffect(() => {
     const sectionTitles = {
-      hero: 'Teddy Anangwe - Full Stack Developer',
+      hero: 'Teddy Anangwe - Full Stack Software Developer',
       about: 'About - Teddy Anangwe',
       experience: 'Experience - Teddy Anangwe',
       projects: 'Projects - Teddy Anangwe',
@@ -328,19 +326,19 @@ const Portfolio = () => {
     {
       title: "ABSA Bancassurance",
       description: "A comprehensive system that looks to automate operational processes for bancassurance operations to achieve significant productivity improvement and minimise human intervention.",
-      technologies: ["Java", "jQuery", "Bootstrap", "PostgreSQL", "JavaScript"],
+      technologies: ["Java 21 SpringBoot", "NextJS", "TailWind", "PostgreSQL"],
       period: "April 2025",
       type: "Enterprise Solution",
       liveLink: "#",
       githubLink: "#"
     },
     {
-      title: "Fintech Accounts and Transaction Management System",
-      description: "An integrated system that uses modern frameworks to automate the processes involved in loan management for fintech.",
-      technologies: ["Angular", "Node.js", "PostgreSQL", "Bootstrap"],
-      period: "February 2025",
+      title: "Generous Givers Family ERP",
+      description: "A Comprehensive System built using modern framworks that is used in managing the opeartions of the generous givers family.",
+      technologies: ["Angular", "Node.js", "PostgreSQL", "Java21 SpringBoot"],
+      period: "January 2026",
       type: "Full Stack Application",
-      liveLink: "#",
+      liveLink: "https://https://generousgiversfamily.netlify.app",
       githubLink: "#"
     },
     {
@@ -362,9 +360,9 @@ const Portfolio = () => {
       period: "April 2025 - Present",
       type: "Full-time",
       responsibilities: [
-        "Conducted full-stack software development for Bancassurance platform using Java and jQuery",
+        "Conducted full-stack software development for Bancassurance platform using Java SpringBoot and Next Js",
         "Integrated RESTful APIs to enhance application functionality and user experience",
-        "Developed front-end components with Next.js, Tailwind, React.js, and jQuery",
+        "Developed front-end components with Next.js, Tailwind",
         "Implemented unit tests to boost code reliability and minimize production bugs",
         "Optimized application architecture for improved scalability and performance",
         "Collaborated with cross-functional teams to design effective user interfaces",
@@ -416,10 +414,10 @@ const Portfolio = () => {
   ];
 
   const skills = {
-    frontend: ["ReactJs", "Angular", "TypeScript", "JavaScript", "HTML5", "CSS3", "jQuery", "Bootstrap"],
-    backend: ["Java", "SpringBoot", "Node.js", "PHP", "Laravel", "Python"],
+    frontend: ["ReactJs", "Angular", "TypeScript", "JavaScript", "HTML5", "CSS3", "Bootstrap"],
+    backend: ["Java SpringBoot", "Node.js", "PHP", "Laravel"],
     database: ["MySQL", "PostgreSQL", "MongoDB", "Oracle"],
-    tools: ["Git", "Trello", "MS Azure", "Adobe Illustrator", "Canva"],
+    tools: ["Git", "MS Azure", "Figma", "Canva"],
     security: ["Penetration Testing", "VAPT", "Network Security", "Cybersecurity Essentials"]
   };
 
@@ -647,10 +645,11 @@ const Portfolio = () => {
               </div>
               
               <p className="hero-description">
-                Full Stack Software Developer specialising in Front-end Development, API integration, and
-                Database management. Demonstrated success in improving application performance and scalability
-                within Agile frameworks. Delivers high-quality solutions through rigorous software testing and
-                effective problem-solving strategies.
+                Full-Stack Software Developer with a strong focus on front-end development,
+                 REST APIs, and database management. Proven ability to enhance application 
+                 performance and scalability within Agile environments. Delivers high-quality,
+                  reliable solutions through rigorous testing, efficient problem-solving, and a 
+                  commitment to best development practices.
               </p>
               
               <div className="hero-stats">
@@ -1268,7 +1267,7 @@ const Portfolio = () => {
       <footer className="footer">
         <div className="footer-content">
           <div className="footer-social">
-            <a href="https://github.com/Scylla8434" className="social-link">
+            <a href="https://github.com/Scylla34" className="social-link">
               <Github size={20} />
             </a>
             <a href="mailto:teddyanangwe@gmail.com" className="social-link">
@@ -1279,7 +1278,7 @@ const Portfolio = () => {
             </a>
           </div>
           <p className="footer-text">
-            © 2025 Teddy Anangwe.
+            © 2026 Teddy Anangwe.
           </p>
           <div className="footer-fun">
             <Laptop size={16} />
