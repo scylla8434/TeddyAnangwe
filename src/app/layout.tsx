@@ -1,9 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
+import { ThemeProvider } from "@/lib/theme";
 import "./globals.css";
 
-const inter = Inter({
-  variable: "--font-inter",
+const jakarta = Plus_Jakarta_Sans({
+  variable: "--font-jakarta",
   subsets: ["latin"],
   display: "swap",
 });
@@ -15,7 +16,10 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#0a0a0f",
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#09090b" },
+    { media: "(prefers-color-scheme: light)", color: "#fafafa" },
+  ],
   width: "device-width",
   initialScale: 1,
 };
@@ -23,21 +27,26 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   title: "Teddy Anangwe | Full Stack Software Developer",
   description:
-    "Full-Stack Software Developer specializing in front-end development, REST APIs, and database management. Building high-quality, scalable solutions with modern technologies.",
+    "Full-Stack Software Developer & Solutions Architect specializing in Java Spring Boot, microservices, distributed systems, and modern frontend technologies.",
   keywords: [
     "Teddy Anangwe",
     "Full Stack Developer",
-    "Software Developer",
+    "Solutions Architect",
+    "Java",
+    "Spring Boot",
+    "Microservices",
     "React",
     "Next.js",
     "TypeScript",
-    "Java",
-    "SpringBoot",
     "Nairobi",
     "Kenya",
   ],
   authors: [{ name: "Teddy Anangwe", url: "https://teddyanangwe.netlify.app" }],
   creator: "Teddy Anangwe",
+  icons: {
+    icon: "/favicon.ico",
+    apple: "/favicon.png",
+  },
   openGraph: {
     type: "website",
     locale: "en_US",
@@ -45,13 +54,13 @@ export const metadata: Metadata = {
     siteName: "Teddy Anangwe Portfolio",
     title: "Teddy Anangwe | Full Stack Software Developer",
     description:
-      "Full-Stack Software Developer specializing in front-end development, REST APIs, and database management.",
+      "Full-Stack Software Developer specializing in enterprise-grade systems, microservices architecture, and modern web applications.",
   },
   twitter: {
     card: "summary_large_image",
     title: "Teddy Anangwe | Full Stack Software Developer",
     description:
-      "Full-Stack Software Developer specializing in front-end development, REST APIs, and database management.",
+      "Full-Stack Software Developer specializing in enterprise-grade systems and microservices architecture.",
   },
   robots: {
     index: true,
@@ -74,9 +83,12 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      className={`${jakarta.variable} ${jetbrainsMono.variable} dark`}
+      suppressHydrationWarning
     >
-      <body className="min-h-full font-sans">{children}</body>
+      <body className="min-h-screen font-sans antialiased" suppressHydrationWarning>
+        <ThemeProvider>{children}</ThemeProvider>
+      </body>
     </html>
   );
 }

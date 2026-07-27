@@ -3,8 +3,7 @@
 import { Mail, Phone, MapPin, MessageCircle, ArrowUpRight } from "lucide-react";
 import { GithubIcon } from "@/components/ui/BrandIcons";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { GlassCard } from "@/components/ui/GlassCard";
-import { MotionWrapper, StaggerContainer, StaggerItem } from "@/components/ui/MotionWrapper";
+import { MotionWrapper } from "@/components/ui/MotionWrapper";
 import { personalInfo } from "@/lib/data";
 
 const contactMethods = [
@@ -13,151 +12,139 @@ const contactMethods = [
     label: "Email",
     value: personalInfo.email,
     href: `mailto:${personalInfo.email}?subject=Project Inquiry&body=Hi Teddy, I'd like to discuss a project opportunity with you.`,
-    color: "text-accent-blue",
-    bg: "bg-accent-blue/10",
   },
   {
     icon: Phone,
     label: "Phone",
     value: personalInfo.phone,
     href: `tel:${personalInfo.phoneRaw}`,
-    color: "text-accent-green",
-    bg: "bg-accent-green/10",
   },
   {
     icon: MessageCircle,
     label: "WhatsApp",
     value: "Send a Message",
     href: `${personalInfo.whatsapp}?text=Hi%20Teddy,%20I'd%20like%20to%20discuss%20a%20project%20opportunity`,
-    color: "text-green-400",
-    bg: "bg-green-400/10",
   },
   {
     icon: GithubIcon,
     label: "GitHub",
     value: "Scylla34",
     href: personalInfo.github,
-    color: "text-foreground",
-    bg: "bg-surface-light",
   },
   {
     icon: MapPin,
     label: "Location",
     value: personalInfo.location,
     href: undefined,
-    color: "text-accent-pink",
-    bg: "bg-accent-pink/10",
   },
 ] as const;
 
 export function Contact() {
   return (
     <section id="contact" className="relative py-24 sm:py-32">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-6xl px-5 lg:px-8">
         <SectionHeading
-          title="Let's Connect"
-          subtitle="I'm always open to discussing new opportunities and innovative projects"
+          title="Get in Touch"
+          subtitle="I'm open to new opportunities, collaborations, and interesting conversations"
         />
 
-        <div className="grid gap-8 lg:grid-cols-2">
-          {/* Left - Description & methods */}
-          <MotionWrapper direction="left">
-            <GlassCard className="h-full">
-              <h3 className="mb-4 text-xl font-semibold text-foreground">
-                Get In Touch
+        <div className="mx-auto grid max-w-4xl gap-8 lg:grid-cols-5">
+          {/* Left — contact info */}
+          <MotionWrapper direction="left" className="lg:col-span-3">
+            <div
+              className="rounded-xl border p-6 sm:p-8"
+              style={{ backgroundColor: "var(--color-card)", borderColor: "var(--color-border)" }}
+            >
+              <h3 className="text-lg font-semibold" style={{ color: "var(--color-text)" }}>
+                Let&apos;s connect
               </h3>
-              <p className="mb-8 text-base leading-relaxed text-muted">
-                I&apos;m always excited to discuss new opportunities, innovative projects,
-                and ways to contribute to meaningful technological solutions. Whether
-                you&apos;re looking for a dedicated developer, cybersecurity expertise, or
-                just want to connect, I&apos;d love to hear from you.
+              <p className="mt-2 text-sm leading-relaxed" style={{ color: "var(--color-text-secondary)" }}>
+                Whether you need a dedicated developer, cybersecurity expertise, or just want to chat about tech — I&apos;d love to hear from you.
               </p>
 
-              <StaggerContainer className="space-y-3" staggerDelay={0.1}>
+              <div className="mt-6 space-y-1">
                 {contactMethods.map((method) => {
                   const Icon = method.icon;
-                  const content = (
-                    <div className="flex items-center gap-4">
+                  const inner = (
+                    <div className="flex items-center gap-3 rounded-lg px-3 py-2.5 transition-colors duration-150" style={{ backgroundColor: "transparent" }}>
                       <div
-                        className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg ${method.bg} ${method.color}`}
+                        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md"
+                        style={{ backgroundColor: "var(--color-bg-subtle)", color: "var(--color-accent)" }}
                       >
-                        <Icon size={18} />
+                        <Icon size={15} />
                       </div>
                       <div className="min-w-0 flex-1">
-                        <p className="text-xs text-dim">{method.label}</p>
-                        <p className="truncate text-sm font-medium text-foreground">
-                          {method.value}
-                        </p>
+                        <p className="text-[11px] uppercase tracking-wide" style={{ color: "var(--color-text-tertiary)" }}>{method.label}</p>
+                        <p className="truncate text-sm font-medium" style={{ color: "var(--color-text)" }}>{method.value}</p>
                       </div>
                       {method.href && (
-                        <ArrowUpRight
-                          size={16}
-                          className="shrink-0 text-dim transition-colors group-hover:text-accent-blue"
-                        />
+                        <ArrowUpRight size={14} style={{ color: "var(--color-text-tertiary)" }} />
                       )}
                     </div>
                   );
 
-                  return (
-                    <StaggerItem key={method.label}>
-                      {method.href ? (
-                        <a
-                          href={method.href}
-                          target={method.href.startsWith("http") ? "_blank" : undefined}
-                          rel={method.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                          className="group block rounded-xl p-3 transition-colors hover:bg-surface-light/50"
-                        >
-                          {content}
-                        </a>
-                      ) : (
-                        <div className="rounded-xl p-3">{content}</div>
-                      )}
-                    </StaggerItem>
+                  return method.href ? (
+                    <a
+                      key={method.label}
+                      href={method.href}
+                      target={method.href.startsWith("http") ? "_blank" : undefined}
+                      rel={method.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                      className="group block rounded-lg transition-colors hover:bg-[var(--color-bg-subtle)]"
+                    >
+                      {inner}
+                    </a>
+                  ) : (
+                    <div key={method.label}>{inner}</div>
                   );
                 })}
-              </StaggerContainer>
-            </GlassCard>
+              </div>
+            </div>
           </MotionWrapper>
 
-          {/* Right - CTA Card */}
-          <MotionWrapper direction="right">
-            <GlassCard className="flex h-full flex-col justify-between">
+          {/* Right — CTA */}
+          <MotionWrapper direction="right" className="lg:col-span-2">
+            <div
+              className="flex h-full flex-col justify-between rounded-xl border p-6 sm:p-8"
+              style={{ backgroundColor: "var(--color-card)", borderColor: "var(--color-border)" }}
+            >
               <div>
-                <h3 className="mb-3 text-xl font-semibold text-foreground">
-                  Ready to Collaborate?
+                <h3 className="text-lg font-semibold" style={{ color: "var(--color-text)" }}>
+                  Ready to collaborate?
                 </h3>
-                <p className="mb-8 text-base leading-relaxed text-muted">
-                  I&apos;m currently available for new opportunities and exciting projects.
-                  Let&apos;s discuss how we can work together to bring your ideas to life.
+                <p className="mt-2 text-sm leading-relaxed" style={{ color: "var(--color-text-secondary)" }}>
+                  I&apos;m currently available for new opportunities. Let&apos;s build something great together.
                 </p>
               </div>
 
-              <div className="space-y-3">
+              <div className="mt-6 space-y-2.5">
                 <a
-                  href={`mailto:${personalInfo.email}?subject=Project Inquiry&body=Hi Teddy, I'd like to discuss a project opportunity with you.`}
-                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-accent-blue to-accent-purple px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-accent-blue/20 transition-all duration-300 hover:scale-[1.02] hover:shadow-xl"
+                  href={`mailto:${personalInfo.email}?subject=Project Inquiry`}
+                  className="flex w-full items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90"
+                  style={{ background: "var(--color-accent)" }}
                 >
-                  <Mail size={18} />
+                  <Mail size={15} />
                   Send Email
                 </a>
                 <a
-                  href={`${personalInfo.whatsapp}?text=Hi%20Teddy,%20I'd%20like%20to%20discuss%20a%20project%20opportunity`}
+                  href={`${personalInfo.whatsapp}?text=Hi%20Teddy`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex w-full items-center justify-center gap-2 rounded-xl border border-accent-green/30 bg-accent-green/5 px-6 py-3 text-sm font-semibold text-accent-green transition-all duration-300 hover:bg-accent-green/10"
+                  className="flex w-full items-center justify-center gap-2 rounded-lg border px-5 py-2.5 text-sm font-semibold transition-opacity hover:opacity-80"
+                  style={{ borderColor: "var(--color-border)", color: "var(--color-text)" }}
                 >
-                  <MessageCircle size={18} />
+                  <MessageCircle size={15} />
                   WhatsApp
                 </a>
                 <a
                   href={`tel:${personalInfo.phoneRaw}`}
-                  className="flex w-full items-center justify-center gap-2 rounded-xl border border-white/10 bg-surface-light px-6 py-3 text-sm font-semibold text-foreground transition-all duration-300 hover:border-accent-blue/30"
+                  className="flex w-full items-center justify-center gap-2 rounded-lg border px-5 py-2.5 text-sm font-semibold transition-opacity hover:opacity-80"
+                  style={{ borderColor: "var(--color-border)", color: "var(--color-text)" }}
                 >
-                  <Phone size={18} />
+                  <Phone size={15} />
                   Call Now
                 </a>
               </div>
-            </GlassCard>
+            </div>
           </MotionWrapper>
         </div>
       </div>

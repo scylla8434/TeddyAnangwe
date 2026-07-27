@@ -3,8 +3,10 @@
 import { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
+import Image from "next/image";
 import { cn } from "@/lib/utils";
 import { navItems } from "@/lib/data";
+import { ThemeToggle } from "@/components/ui/ThemeToggle";
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -45,23 +47,33 @@ export function Navbar() {
       <motion.nav
         initial={{ y: -100 }}
         animate={{ y: 0 }}
-        transition={{ duration: 0.6, ease: [0.21, 0.47, 0.32, 0.98] }}
+        transition={{ duration: 0.5, ease: [0.25, 0.1, 0.25, 1] }}
         className={cn(
           "fixed top-0 right-0 left-0 z-50 transition-all duration-300",
-          isScrolled
-            ? "border-b border-white/5 bg-background/80 shadow-lg shadow-black/20 backdrop-blur-xl"
-            : "bg-transparent"
+          isScrolled && "shadow-sm backdrop-blur-xl"
         )}
+        style={{
+          backgroundColor: isScrolled ? "var(--color-overlay)" : "transparent",
+          borderBottom: isScrolled ? "1px solid var(--color-border)" : "1px solid transparent",
+        }}
       >
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:h-20 sm:px-6 lg:px-8">
-          {/* Logo */}
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:h-[72px] lg:px-8">
+          {/* Logo with profile image */}
           <button
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            className="group flex items-center gap-2 text-lg font-bold tracking-tight text-foreground transition-colors hover:text-accent-blue"
+            className="group flex items-center gap-2.5 text-base font-semibold tracking-tight transition-opacity hover:opacity-80"
+            style={{ color: "var(--color-text)" }}
           >
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-accent-blue to-accent-purple text-sm font-bold text-white">
-              T
-            </span>
+            <div className="relative h-8 w-8 overflow-hidden rounded-full ring-2 ring-transparent transition-all group-hover:ring-[var(--color-accent)]">
+              <Image
+                src="/images/profile/teddy-profile.jpg"
+                alt="Teddy Anangwe"
+                width={32}
+                height={32}
+                className="h-full w-full object-cover"
+                priority
+              />
+            </div>
             <span className="hidden sm:inline">Teddy Anangwe</span>
           </button>
 
@@ -72,32 +84,42 @@ export function Navbar() {
                 key={item}
                 onClick={() => scrollTo(item.toLowerCase())}
                 className={cn(
-                  "relative rounded-lg px-4 py-2 text-sm font-medium transition-colors",
-                  activeSection === item.toLowerCase()
-                    ? "text-accent-blue"
-                    : "text-muted hover:text-foreground"
+                  "relative rounded-full px-4 py-1.5 text-[13px] font-medium transition-all duration-200",
                 )}
+                style={{
+                  color: activeSection === item.toLowerCase()
+                    ? "var(--color-accent)"
+                    : "var(--color-text-secondary)",
+                }}
               >
                 {activeSection === item.toLowerCase() && (
-                  <motion.div
-                    layoutId="activeNav"
-                    className="absolute inset-0 rounded-lg bg-accent-blue/10"
-                    transition={{ type: "spring", stiffness: 400, damping: 30 }}
+                  <motion.span
+                    layoutId="navPill"
+                    className="absolute inset-0 rounded-full"
+                    style={{ backgroundColor: "var(--color-bg-subtle)" }}
+                    transition={{ type: "spring", stiffness: 500, damping: 35 }}
                   />
                 )}
                 <span className="relative z-10">{item}</span>
               </button>
             ))}
+            <div className="ml-3 pl-3" style={{ borderLeft: "1px solid var(--color-border)" }}>
+              <ThemeToggle />
+            </div>
           </div>
 
-          {/* Mobile Menu Toggle */}
-          <button
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="flex h-10 w-10 items-center justify-center rounded-lg text-muted transition-colors hover:bg-surface-light hover:text-foreground md:hidden"
-            aria-label="Toggle navigation menu"
-          >
-            {isMobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
-          </button>
+          {/* Mobile right side */}
+          <div className="flex items-center gap-2 md:hidden">
+            <ThemeToggle />
+            <button
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              className="flex h-9 w-9 items-center justify-center rounded-full transition-colors"
+              style={{ backgroundColor: "var(--color-bg-subtle)", color: "var(--color-text-secondary)" }}
+              aria-label="Toggle navigation menu"
+            >
+              {isMobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
+            </button>
+          </div>
         </div>
       </motion.nav>
 
@@ -105,23 +127,29 @@ export function Navbar() {
       <AnimatePresence>
         {isMobileMenuOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -20 }}
+            initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.2 }}
-            className="fixed inset-x-0 top-16 z-40 border-b border-white/5 bg-background/95 p-4 backdrop-blur-xl sm:top-20 md:hidden"
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.15 }}
+            className="fixed inset-x-0 top-16 z-40 p-3 backdrop-blur-xl sm:top-[72px] md:hidden"
+            style={{ backgroundColor: "var(--color-overlay)", borderBottom: "1px solid var(--color-border)" }}
           >
-            <div className="flex flex-col gap-1">
+            <div className="flex flex-col gap-0.5 rounded-xl p-2" style={{ backgroundColor: "var(--color-bg-elevated)" }}>
               {navItems.map((item) => (
                 <button
                   key={item}
                   onClick={() => scrollTo(item.toLowerCase())}
                   className={cn(
-                    "rounded-lg px-4 py-3 text-left text-sm font-medium transition-colors",
-                    activeSection === item.toLowerCase()
-                      ? "bg-accent-blue/10 text-accent-blue"
-                      : "text-muted hover:bg-surface-light hover:text-foreground"
+                    "rounded-lg px-4 py-2.5 text-left text-sm font-medium transition-colors",
                   )}
+                  style={{
+                    color: activeSection === item.toLowerCase()
+                      ? "var(--color-accent)"
+                      : "var(--color-text-secondary)",
+                    backgroundColor: activeSection === item.toLowerCase()
+                      ? "var(--color-bg-subtle)"
+                      : "transparent",
+                  }}
                 >
                   {item}
                 </button>

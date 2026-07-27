@@ -2,15 +2,8 @@
 
 import { useState, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
-import {
-  Download,
-  Eye,
-  Rocket,
-  Trophy,
-  Briefcase,
-  GraduationCap,
-  ChevronDown,
-} from "lucide-react";
+import { ArrowDown, Download, Mail } from "lucide-react";
+import Image from "next/image";
 import { personalInfo } from "@/lib/data";
 
 export function Hero() {
@@ -21,10 +14,10 @@ export function Hero() {
 
   useEffect(() => {
     const fullTitle = personalInfo.titles[currentTitleIndex];
-    const typeSpeed = isDeleting ? 60 : 100;
+    const typeSpeed = isDeleting ? 50 : 80;
 
     if (!isDeleting && currentTitle === fullTitle) {
-      timerRef.current = setTimeout(() => setIsDeleting(true), 2000);
+      timerRef.current = setTimeout(() => setIsDeleting(true), 2500);
     } else if (isDeleting && currentTitle === "") {
       timerRef.current = setTimeout(() => {
         setIsDeleting(false);
@@ -45,122 +38,148 @@ export function Hero() {
     };
   }, [currentTitle, isDeleting, currentTitleIndex]);
 
-  const statItems = [
-    { icon: Trophy, number: personalInfo.stats.projects, label: "Projects" },
-    { icon: Briefcase, number: personalInfo.stats.experience, label: "Years Exp." },
-    { icon: GraduationCap, number: personalInfo.stats.certifications, label: "Certs" },
-  ];
-
   return (
-    <section className="relative flex min-h-screen items-center justify-center overflow-hidden px-4 pt-20 sm:px-6">
-      {/* Ambient background effects */}
-      <div className="pointer-events-none absolute inset-0">
-        <div className="absolute top-1/4 left-1/4 h-96 w-96 rounded-full bg-accent-blue/5 blur-3xl" />
-        <div className="absolute top-1/3 right-1/4 h-96 w-96 rounded-full bg-accent-purple/5 blur-3xl" />
-        <div className="absolute bottom-1/4 left-1/2 h-64 w-64 rounded-full bg-accent-pink/5 blur-3xl" />
+    <section className="relative flex min-h-[100dvh] items-center justify-center px-5 pt-20 lg:px-8">
+      {/* Subtle ambient gradient */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div
+          className="absolute -top-40 right-0 h-[500px] w-[500px] rounded-full opacity-[0.04] blur-[100px]"
+          style={{ background: "var(--color-accent)" }}
+        />
+        <div
+          className="absolute -bottom-40 left-0 h-[400px] w-[400px] rounded-full opacity-[0.03] blur-[100px]"
+          style={{ background: "var(--color-teal)" }}
+        />
       </div>
 
-      <div className="relative z-10 mx-auto max-w-5xl text-center">
-        {/* Availability badge */}
+      <div className="relative z-10 mx-auto max-w-3xl text-center">
+        {/* Profile image */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="mb-8 inline-flex items-center gap-2 rounded-full border border-accent-green/20 bg-accent-green/5 px-4 py-2 text-sm text-accent-green"
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.5 }}
+          className="mb-6 flex justify-center"
         >
-          <span className="relative flex h-2 w-2">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent-green opacity-75" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-accent-green" />
-          </span>
-          Available for Work
+          <div className="group relative">
+            <div className="relative h-24 w-24 overflow-hidden rounded-full border-2 transition-all duration-300 group-hover:shadow-lg sm:h-28 sm:w-28"
+              style={{ borderColor: "var(--color-border)" }}
+            >
+              <Image
+                src={personalInfo.profileImage}
+                alt={personalInfo.name}
+                width={112}
+                height={112}
+                className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                priority
+              />
+            </div>
+            {/* Status dot */}
+            <div className="absolute right-0 bottom-1 h-4 w-4 rounded-full border-2 sm:right-1 sm:bottom-2"
+              style={{ backgroundColor: "var(--color-emerald)", borderColor: "var(--color-bg)" }}
+            />
+          </div>
         </motion.div>
 
-        {/* Name */}
-        <motion.h1
-          initial={{ opacity: 0, y: 30 }}
+        {/* Status badge */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.1 }}
-          className="mb-4 text-4xl font-bold tracking-tight text-foreground sm:text-5xl md:text-6xl lg:text-7xl"
+          transition={{ duration: 0.5, delay: 0.1 }}
+          className="mb-6 inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-medium"
+          style={{
+            borderColor: "var(--color-border)",
+            color: "var(--color-emerald)",
+          }}
         >
-          <span className="text-muted text-lg font-normal tracking-normal sm:text-xl">
-            Hello, I&apos;m
+          <span className="relative flex h-1.5 w-1.5">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full opacity-75" style={{ background: "var(--color-emerald)" }} />
+            <span className="relative inline-flex h-1.5 w-1.5 rounded-full" style={{ background: "var(--color-emerald)" }} />
           </span>
-          <br />
-          <span className="gradient-text">{personalInfo.name}</span>
+          Available for opportunities
+        </motion.div>
+
+        {/* Headline */}
+        <motion.h1
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+          className="text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl lg:text-[3.5rem]"
+          style={{ color: "var(--color-text)" }}
+        >
+          <span className="gradient-text block">{personalInfo.name}</span>
         </motion.h1>
 
-        {/* Typing animation */}
+        {/* Typing */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 0.6, delay: 0.3 }}
-          className="mb-6 flex h-8 items-center justify-center text-lg text-muted sm:text-xl md:text-2xl"
+          transition={{ duration: 0.5, delay: 0.4 }}
+          className="mt-3 flex h-7 items-center justify-center text-base sm:text-lg"
+          style={{ color: "var(--color-text-secondary)" }}
         >
-          <span className="mr-2 text-dim">I&apos;m a</span>
-          <span className="font-medium text-accent-blue">
+          <span className="font-medium" style={{ color: "var(--color-accent-light)" }}>
             {currentTitle}
-            <span className="typing-cursor text-accent-purple">|</span>
+            <span className="typing-cursor" style={{ color: "var(--color-accent)" }}>|</span>
           </span>
         </motion.div>
 
         {/* Bio */}
         <motion.p
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.4 }}
-          className="mx-auto mb-10 max-w-2xl text-base leading-relaxed text-muted sm:text-lg"
+          transition={{ duration: 0.5, delay: 0.5 }}
+          className="mx-auto mt-5 max-w-xl text-[15px] leading-relaxed sm:text-base"
+          style={{ color: "var(--color-text-secondary)" }}
         >
           {personalInfo.bio}
         </motion.p>
 
-        {/* Stats */}
+        {/* Stats row */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.5 }}
-          className="mb-10 flex items-center justify-center gap-6 sm:gap-10"
+          transition={{ duration: 0.5, delay: 0.6 }}
+          className="mt-8 flex items-center justify-center gap-8 sm:gap-12"
         >
-          {statItems.map(({ icon: Icon, number, label }) => (
-            <div key={label} className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-accent-blue/10 text-accent-blue sm:h-12 sm:w-12">
-                <Icon size={20} />
-              </div>
-              <div className="text-left">
-                <p className="text-xl font-bold text-foreground sm:text-2xl">{number}</p>
-                <p className="text-xs text-dim sm:text-sm">{label}</p>
-              </div>
+          {[
+            { value: personalInfo.stats.projects, label: "Projects" },
+            { value: personalInfo.stats.experience, label: "Years Exp." },
+            { value: personalInfo.stats.certifications, label: "Certifications" },
+          ].map((stat) => (
+            <div key={stat.label} className="text-center">
+              <p className="text-2xl font-bold sm:text-3xl" style={{ color: "var(--color-text)" }}>
+                {stat.value}
+              </p>
+              <p className="mt-0.5 text-xs" style={{ color: "var(--color-text-tertiary)" }}>
+                {stat.label}
+              </p>
             </div>
           ))}
         </motion.div>
 
-        {/* CTA Buttons */}
+        {/* CTAs */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.6 }}
-          className="flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4"
+          transition={{ duration: 0.5, delay: 0.7 }}
+          className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row"
         >
           <a
             href="#contact"
-            className="group inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-accent-blue to-accent-purple px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-accent-blue/20 transition-all duration-300 hover:scale-[1.02] hover:shadow-xl hover:shadow-accent-blue/30 sm:w-auto sm:px-8"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-white shadow-md transition-all duration-200 hover:opacity-90 hover:shadow-lg sm:w-auto"
+            style={{ background: "var(--color-accent)" }}
           >
-            <Rocket size={18} className="transition-transform group-hover:-translate-y-0.5" />
-            Let&apos;s Work Together
-          </a>
-          <a
-            href="#projects"
-            className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-white/10 bg-surface/50 px-6 py-3 text-sm font-semibold text-foreground backdrop-blur-sm transition-all duration-300 hover:border-accent-blue/30 hover:bg-surface-light/50 sm:w-auto sm:px-8"
-          >
-            <Eye size={18} />
-            View My Work
+            <Mail size={16} />
+            Get in Touch
           </a>
           <a
             href={personalInfo.resumePath}
             download
-            className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-white/10 bg-surface/50 px-6 py-3 text-sm font-semibold text-foreground backdrop-blur-sm transition-all duration-300 hover:border-accent-purple/30 hover:bg-surface-light/50 sm:w-auto sm:px-8"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-full border px-6 py-3 text-sm font-semibold transition-all duration-200 hover:opacity-80 sm:w-auto"
+            style={{ borderColor: "var(--color-border)", color: "var(--color-text)" }}
           >
-            <Download size={18} />
-            Download Resume
+            <Download size={16} />
+            Resume
           </a>
         </motion.div>
       </div>
@@ -170,10 +189,10 @@ export function Hero() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.5 }}
-        className="absolute bottom-8 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2 text-dim"
+        className="absolute bottom-8 left-1/2 -translate-x-1/2"
+        style={{ color: "var(--color-text-tertiary)" }}
       >
-        <span className="text-xs tracking-widest uppercase">Scroll to explore</span>
-        <ChevronDown size={20} className="animate-bounce" style={{ animation: "scroll-bounce 2s infinite" }} />
+        <ArrowDown size={18} style={{ animation: "scroll-bounce 2s infinite" }} />
       </motion.div>
     </section>
   );

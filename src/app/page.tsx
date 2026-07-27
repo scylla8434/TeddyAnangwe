@@ -12,7 +12,7 @@ import { ScrollToTop } from "@/components/sections/ScrollToTop";
 
 export default function Home() {
   return (
-    <main className="noise relative min-h-screen overflow-x-hidden">
+    <main className="grain relative min-h-screen">
       <Navbar />
       <Hero />
       <About />
