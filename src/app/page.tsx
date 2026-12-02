@@ -1,5 +1,6 @@
 "use client";
 
+import { MotionConfig } from "framer-motion";
 import { Navbar } from "@/components/sections/Navbar";
 import { Hero } from "@/components/sections/Hero";
 import { About } from "@/components/sections/About";
@@ -12,16 +13,18 @@ import { ScrollToTop } from "@/components/sections/ScrollToTop";
 
 export default function Home() {
   return (
-    <main className="grain relative min-h-screen">
-      <Navbar />
-      <Hero />
-      <About />
-      <Experience />
-      <Projects />
-      <Skills />
-      <Contact />
-      <Footer />
-      <ScrollToTop />
-    </main>
+    <MotionConfig reducedMotion="user">
+      <main className="grain relative min-h-screen">
+        <Navbar />
+        <Hero />
+        <About />
+        <Experience />
+        <Projects />
+        <Skills />
+        <Contact />
+        <Footer />
+        <ScrollToTop />
+      </main>
+    </MotionConfig>
   );
 }

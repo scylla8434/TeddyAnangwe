@@ -50,7 +50,7 @@ export function Contact() {
 
         <div className="mx-auto grid max-w-4xl gap-8 lg:grid-cols-5">
           {/* Left — contact info */}
-          <MotionWrapper direction="left" className="lg:col-span-3">
+          <MotionWrapper direction="up" className="min-w-0 lg:col-span-3">
             <div
               className="rounded-xl border p-6 sm:p-8"
               style={{ backgroundColor: "var(--color-card)", borderColor: "var(--color-border)" }}
@@ -59,7 +59,7 @@ export function Contact() {
                 Let&apos;s connect
               </h3>
               <p className="mt-2 text-sm leading-relaxed" style={{ color: "var(--color-text-secondary)" }}>
-                Whether you need a dedicated developer, cybersecurity expertise, or just want to chat about tech — I&apos;d love to hear from you.
+                If you&apos;re looking for a full-stack engineer to build and integrate practical software, or would simply like to talk about technology, I&apos;d love to hear from you.
               </p>
 
               <div className="mt-6 space-y-1">
@@ -102,7 +102,7 @@ export function Contact() {
           </MotionWrapper>
 
           {/* Right — CTA */}
-          <MotionWrapper direction="right" className="lg:col-span-2">
+          <MotionWrapper direction="up" className="min-w-0 lg:col-span-2">
             <div
               className="flex h-full flex-col justify-between rounded-xl border p-6 sm:p-8"
               style={{ backgroundColor: "var(--color-card)", borderColor: "var(--color-border)" }}

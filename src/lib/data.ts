@@ -1,14 +1,15 @@
 export interface Project {
   title: string;
+  role: string;
   description: string;
   longDescription: string;
+  contribution: string;
   technologies: string[];
-  architecture: string[];
-  period: string;
+  period: string | null;
   type: string;
-  liveLink: string;
-  githubLink: string;
-  image: string;
+  liveLink: string | null;
+  image: string | null;
+  artwork: "education" | "community" | "church" | "commerce" | "leasing" | "insurance";
   highlights: string[];
 }
 
@@ -28,13 +29,13 @@ export interface SkillCategory {
 }
 
 export const personalInfo = {
-  name: "Teddy Anangwe",
+  name: "Teddy Amalemba Anangwe",
   titles: [
-    "Full Stack Software Engineer",
-    "Solutions Architect",
-    "Backend Systems Engineer",
+    "Full-Stack Software Engineer",
+    "Enterprise Application Developer",
+    "AI-Powered Application Developer",
   ],
-  bio: `Senior Full-Stack Software Developer specializing in enterprise-grade distributed systems, microservices architecture, and modern web applications. I design and build scalable, high-performance solutions using Java Spring Boot, Next.js, and cloud-native technologies — delivering measurable impact through clean architecture and engineering excellence.`,
+  bio: `I build full-stack applications that connect thoughtful React and Next.js interfaces with Java and Spring Boot services, secure REST APIs, and data-driven workflows. My work spans enterprise insurance and compliance systems, integrations, and AI-enabled learning tools.`,
   email: "teddyanangwe@gmail.com",
   phone: "+254 746 711 570",
   phoneRaw: "+254746711570",
@@ -45,91 +46,141 @@ export const personalInfo = {
   resumePath: "/resume/teddy_anangwe.pdf",
   profileImage: "/images/profile/teddy-profile.jpg",
   stats: {
-    projects: "3+",
-    experience: "2+",
-    certifications: "4+",
+    projects: "6",
+    experience: "3+",
+    certifications: "5",
   },
 } as const;
 
 export const projects: Project[] = [
   {
-    title: "Leasing Master",
+    title: "EduEdge — Homework Helper",
+    role: "Full-Stack Developer",
     description:
-      "Enterprise leasing management platform for Equity BCDC, automating lease lifecycle workflows, portfolio tracking, and financial reporting.",
+      "An AI-assisted learning tool that helps parents support their children with homework through conversational guidance and image-based question answering.",
     longDescription:
-      "A comprehensive leasing management system built for Equity BCDC to streamline end-to-end lease lifecycle operations. The platform handles lease origination, contract management, payment scheduling, portfolio analytics, and regulatory compliance reporting. Designed with a microservices backbone to support high transaction volumes across multiple branches while maintaining data consistency and audit integrity.",
-    technologies: ["Java 21", "Spring Boot", "Next.js", "PostgreSQL", "Redis", "Docker"],
-    architecture: ["Microservices", "Event-Driven", "CQRS", "API Gateway"],
-    period: "May 2026 — August 2026",
-    type: "Enterprise Platform",
-    liveLink: "#",
-    githubLink: "#",
-    image: "/images/projects/leasing_management.png",
+      "Homework Helper combines a MERN application with a Python AI microservice. Parents can upload homework images for OCR-based text extraction and question answering, manage profiles and avatars, and subscribe using Safaricom Daraja (M-Pesa). Free-tier usage tracking, warnings, and inactivity-based session expiry support a clear, controlled learning experience.",
+    contribution:
+      "Built the full-stack application and connected Cohere-powered chat, OCR and image uploads, M-Pesa subscriptions, usage limits, profiles, and five-minute inactivity logout.",
+    technologies: ["MongoDB", "Express", "React", "Node.js", "Python", "Cohere API", "OCR", "Safaricom Daraja API"],
+    period: "Personal project",
+    type: "AI-powered learning",
+    liveLink: "https://eduedge.netlify.app/",
+    image: "/images/projects/eduedge.png",
+    artwork: "education",
     highlights: [
-      "Architected lease lifecycle engine handling origination through maturity",
-      "Built real-time portfolio dashboard with complex financial calculations",
-      "Implemented CQRS pattern separating read/write for performance at scale",
-      "Designed multi-branch data isolation with centralized reporting layer",
+      "Conversational homework support through Cohere and a Python microservice",
+      "OCR-assisted question answering from uploaded images",
+      "M-Pesa subscriptions with free-tier tracking and usage warnings",
+      "User profiles, avatar uploads, and automatic logout after five minutes idle",
     ],
   },
   {
-    title: "InsureMaster",
+    title: "Jambo POS",
+    role: "Full-Stack Developer",
     description:
-      "Enterprise insurance management platform automating complex bancassurance workflows with microservices architecture.",
+      "A wholesale and retail point-of-sale product for Kenyan businesses, designed around offline-first operations, mixed payment methods, and wholesale sales workflows.",
     longDescription:
-      "A modern enterprise insurance management platform built on a distributed microservices architecture. The system automates complex bancassurance operational workflows, integrating policy management, claims processing, premium calculations, and partner integrations into a unified, scalable platform that significantly reduces manual intervention and improves operational throughput.",
-    technologies: ["Java 21", "Spring Boot", "Next.js", "PostgreSQL", "Redis", "Kafka"],
-    architecture: ["Microservices", "Event-Driven", "API Gateway", "Service Discovery"],
-    period: "April 2025 — Present",
-    type: "Enterprise Platform",
-    liveLink: "#",
-    githubLink: "#",
-    image: "/images/projects/bancassurance.png",
+      "The public demo opens on a business-scoped sign-in screen. Its product information describes offline operation with automatic sync, M-Pesa/card/cash split payments, wholesale quotes and delivery notes, and KRA eTIMS-compliant receipts. The public deployment does not expose its backend or data-store implementation.",
+    contribution:
+      "Developed the POS application experience. Publicly verifiable functionality includes business-specific sign-in and the product’s offline, payment, wholesale-document, and receipt workflows.",
+    technologies: ["Next.js"],
+    period: "Live product",
+    type: "Point of sale",
+    liveLink: "https://jambo-pos.netlify.app/login",
+    image: "/images/projects/jambo.png",
+    artwork: "commerce",
     highlights: [
-      "Designed distributed microservices handling 10K+ daily transactions",
-      "Implemented Redis caching reducing response times by 60%",
-      "Built event-driven workflows with Kafka for async processing",
-      "Engineered robust authentication with Spring Security & JWT",
-    ],
-  },
-  {
-    title: "EMEC Church ERP",
-    description:
-      "Comprehensive ERP solution for church administration — membership, finance, events, and organizational workflows.",
-    longDescription:
-      "A full-featured ERP system designed for church administration, covering membership management, financial accounting, event coordination, communication workflows, and comprehensive reporting. The platform serves hundreds of members with role-based access, automated notifications, and real-time dashboards that streamline organizational operations.",
-    technologies: ["Angular", "Spring Boot", "PostgreSQL", "Docker", "TypeScript"],
-    architecture: ["Modular Monolith", "REST APIs", "Role-Based Access Control"],
-    period: "January 2025 — March 2025",
-    type: "Full Stack Application",
-    liveLink: "https://emc-utawala.netlify.app/home",
-    githubLink: "#",
-    image: "/images/projects/emc.png",
-    highlights: [
-      "Built 12+ interconnected modules serving 500+ active members",
-      "Implemented secure financial workflows with audit trails",
-      "Designed responsive UI with complex data visualization",
-      "Engineered automated reporting reducing admin workload by 40%",
+      "Business-specific sign-in for a multi-tenant product",
+      "Offline-first operation with automatic synchronization",
+      "M-Pesa, card, and cash payments, including split payments",
+      "Wholesale quotes, delivery notes, and eTIMS-compliant receipts",
     ],
   },
   {
     title: "Generous Givers Family",
+    role: "Full-Stack Developer",
     description:
-      "Community platform streamlining donor engagement, fundraising, and organizational management with real-world impact.",
+      "A public engagement site and programme-management platform for a Kenyan organization supporting vulnerable children and coordinating donors, beneficiaries, funds, and volunteers.",
     longDescription:
-      "A community-focused platform that streamlines donor engagement, member interactions, fundraising activities, and organizational management for a non-profit supporting disadvantaged children. The system features secure data handling, comprehensive reporting, and scalable architecture designed to grow with the organization's mission.",
-    technologies: ["Angular", "Node.js", "PostgreSQL", "Java Spring Boot"],
-    architecture: ["Layered Architecture", "Secure APIs", "Scalable Design"],
-    period: "January 2026",
-    type: "Community Platform",
-    liveLink: "https://generousgiversfamily.netlify.app",
-    githubLink: "#",
+      "The programme-management system supports donor, beneficiary, fund, and volunteer administration for programmes serving more than 500 children. The public site introduces the organization’s mission and lets supporters explore programmes, get involved, and donate. The documented application stack is Java Spring Boot, Next.js, and PostgreSQL.",
+    contribution:
+      "Developed the full-stack programme-management platform and public-facing experience, connecting programme operations with the organization’s donor and volunteer engagement.",
+    technologies: ["Java", "Spring Boot", "Next.js", "PostgreSQL"],
+    period: "2025",
+    type: "Programme management",
+    liveLink: "https://generousgiversfamily.netlify.app/",
     image: "/images/projects/generous_givers.png",
+    artwork: "community",
     highlights: [
-      "Built secure donor management with encrypted PII handling",
-      "Implemented real-time dashboards for fundraising analytics",
-      "Designed mobile-first responsive experience for field workers",
-      "Created scalable architecture supporting organizational growth",
+      "Donor, beneficiary, fund, and volunteer management",
+      "Programme workflows supporting more than 500 children",
+      "Public information, donation, and volunteer-engagement pages",
+      "Java Spring Boot, Next.js, and PostgreSQL",
+    ],
+  },
+  {
+    title: "EMC Utawala",
+    role: "Full-Stack Developer",
+    description:
+      "A church website and internal ERP supporting community engagement alongside member administration, tithes, and volunteer scheduling.",
+    longDescription:
+      "Delivered the Evangelistic Miracle Church public website and an internal ERP for member management, tithes, and volunteer scheduling. The live site presents service information, events, outreach, giving, and contact details. The CV reports a 50% increase in digital engagement following delivery.",
+    contribution:
+      "Delivered the public website and internal management system, bringing church information and service access online while supporting administrative workflows.",
+    technologies: ["Next.js"],
+    period: "2025",
+    type: "Website & ERP",
+    liveLink: "https://emc-utawala.netlify.app/home",
+    image: "/images/projects/emc.png",
+    artwork: "church",
+    highlights: [
+      "Public church website with services, events, outreach, giving, and contact information",
+      "Internal ERP for membership, tithes, and volunteer scheduling",
+      "CV-reported 50% increase in digital engagement",
+    ],
+  },
+  {
+    title: "Leasing Management System",
+    role: "Lead Frontend Developer",
+    description:
+      "A private enterprise leasing platform with synchronized reporting and configurable business reports.",
+    longDescription:
+      "Led frontend architecture and delivery for an enterprise leasing management system using React, Next.js, and TypeScript. Implemented Debezium-based change data capture to synchronize backend services with reporting layers, and designed a custom JasperReports builder so business users can create dynamic reports with less manual effort.",
+    contribution:
+      "Owned the frontend architecture, implemented the reporting data-sync workflow, and built the custom report builder for business users.",
+    technologies: ["React", "Next.js", "TypeScript", "Debezium", "JasperReports"],
+    period: null,
+    type: "Enterprise leasing",
+    liveLink: null,
+    image: "/images/projects/leasing_management.png",
+    artwork: "leasing",
+    highlights: [
+      "Lead frontend architecture using React, Next.js, and TypeScript",
+      "Debezium-based change data capture for near-real-time reporting synchronization",
+      "Custom JasperReports builder for dynamic business reports",
+      "Reduced manual reporting effort through self-service report creation",
+    ],
+  },
+  {
+    title: "Insure Master",
+    role: "Full-Stack Developer",
+    description:
+      "An end-to-end insurance platform supporting the journey from quotation and underwriting through claims and customer self-service.",
+    longDescription:
+      "Built an insurance platform spanning quotation, underwriting, claims, and customer self-service. The CV reports a 35% reduction in policy processing time. This is private enterprise work and has no public demo.",
+    contribution:
+      "Developed the insurance workflows end to end, from quotation and underwriting to claims processing and customer self-service.",
+    technologies: [],
+    period: "2025",
+    type: "Insurance platform",
+    liveLink: null,
+    image: "/images/projects/bancassurance.png",
+    artwork: "insurance",
+    highlights: [
+      "Quotation and underwriting workflows",
+      "Claims processing and customer self-service",
+      "CV-reported 35% reduction in policy processing time",
     ],
   },
 ];
@@ -137,178 +188,181 @@ export const projects: Project[] = [
 export const experiences: Experience[] = [
   {
     title: "Full Stack Software Developer",
-    company: "E&M TECHNOLOGY HOUSE",
+    company: "E&M Technology House",
     location: "Nairobi, Kenya",
-    period: "April 2025 - Present",
-    type: "Full-time",
+    period: "April 2024 – Present",
+    type: "Professional role",
     responsibilities: [
-      "Architected and built enterprise Bancassurance platform using Java SpringBoot microservices and Next.js",
-      "Designed RESTful API layer with Spring Security, JWT authentication, and role-based access control",
-      "Implemented Redis caching and Kafka event-driven workflows for high-performance processing",
-      "Developed responsive frontend components with Next.js, TypeScript, and Tailwind CSS",
-      "Optimized database queries and schema design for PostgreSQL achieving sub-100ms response times",
-      "Collaborated with cross-functional teams in Agile sprints delivering features bi-weekly",
-      "Established CI/CD pipelines and Docker containerization for consistent deployments",
-      "Conducted code reviews ensuring architectural consistency and code quality standards",
+      "Lead end-to-end development of an enterprise bancassurance platform for policy issuance, premium collection, and claims processing using Java, Spring Boot, Next.js, and PostgreSQL.",
+      "Translate product requirements into technical specifications and maintainable frontend and backend architecture.",
+      "Design REST APIs for secure, real-time data exchange between banking and insurance systems.",
+      "Introduced unit and integration testing standards, contributing to an approximately 30% reduction in production bugs.",
+      "Lead frontend architecture for a leasing management system using React, Next.js, and TypeScript; implemented Debezium change-data capture for synchronization with reporting layers.",
+      "Designed a JasperReports builder so business users can create dynamic reports with less manual effort.",
+      "Led frontend architecture for a responsive GRC platform with risk dashboards and compliance alerts, working with security and compliance stakeholders on regulatory and data-protection needs.",
     ],
   },
   {
     title: "ICT Instructor",
-    company: "Highridge International",
+    company: "Hiridge International",
     location: "Nairobi, Kenya",
-    period: "June 2025 - November 2025",
-    type: "Full-time",
+    period: "June 2024 – April 2025",
+    type: "Part-time",
     responsibilities: [
-      "Created comprehensive instructional materials for software development courses",
-      "Delivered engaging lectures on programming concepts and modern development practices",
-      "Mentored students in project development and problem-solving techniques",
-      "Updated course content to align with current industry trends and technologies",
+      "Designed and delivered software-development curricula, mentoring learners from foundational concepts through practical project deployment.",
+      "Facilitated coding workshops and aligned learning materials with current software-development practices.",
     ],
   },
   {
     title: "Software Developer Intern",
-    company: "E&M TECHNOLOGY HOUSE",
+    company: "E&M Technology House",
     location: "Nairobi, Kenya",
-    period: "January 2025 - April 2025",
+    period: "February 2024 – April 2024",
     type: "Internship",
     responsibilities: [
-      "Designed user-friendly web interfaces using ReactJS, Angular, and TypeScript",
-      "Built backend applications with Java Spring Boot ensuring efficient data processing",
-      "Integrated third-party APIs to enhance application functionality",
-      "Collaborated on design, coding, and debugging tasks with senior engineers",
-      "Developed and tested software applications leveraging Spring Boot for robustness",
+      "Developed responsive interfaces using React, Angular, and TypeScript, integrated with Java Spring Boot APIs.",
+      "Integrated payment gateways and SMS notification services into customer-facing transactional workflows.",
+      "Optimized database queries, improving application response times by more than 40%.",
     ],
   },
   {
-    title: "Intern",
+    title: "Software Developer Intern",
     company: "Computer Ways",
     location: "Nairobi, Kenya",
-    period: "May 2023 - August 2023",
+    period: "May 2023 – August 2023",
     type: "Internship",
     responsibilities: [
-      "Developed backend systems using PHP, MySQL, PostgreSQL, MongoDB, and Oracle",
-      "Executed frontend development projects utilizing ReactJS and modern tooling",
-      "Configured network infrastructure and performed preventive maintenance",
-      "Gained hands-on experience with full-stack development workflows",
+      "Built full-stack applications using PHP (Laravel), React, MySQL, PostgreSQL, and MongoDB.",
+      "Configured Windows servers and troubleshot network issues to support reliable ICT operations.",
     ],
   },
 ];
 
 export const skillCategories: SkillCategory[] = [
   {
-    name: "Backend Engineering",
-    description: "Building robust, scalable server-side systems",
+    name: "Backend & API Development",
+    description: "Connecting application workflows to dependable services",
     skills: [
       "Java",
       "Spring Boot",
-      "Spring Security",
-      "REST APIs",
+      "REST API design & integration",
       "Node.js",
+      "Python",
       "PHP",
       "Laravel",
+      "Safaricom Daraja / M-Pesa",
     ],
   },
   {
-    name: "Frontend Engineering",
-    description: "Crafting performant, accessible user experiences",
+    name: "Frontend Development",
+    description: "Building responsive interfaces and reusable UI systems",
     skills: [
-      "Next.js",
       "React",
+      "Next.js",
       "Angular",
       "TypeScript",
       "JavaScript",
-      "Tailwind CSS",
-      "Responsive Design",
+      "Component architecture",
+      "State management",
+      "Responsive design",
+      "Performance optimization",
     ],
   },
   {
-    name: "Architecture & Systems",
-    description: "Designing distributed, fault-tolerant architectures",
+    name: "AI & Intelligent Features",
+    description: "Adding practical AI capabilities to user-facing products",
     skills: [
-      "Microservices",
-      "Event-Driven Architecture",
-      "API Gateway",
-      "Service Discovery",
-      "System Design",
-      "Distributed Systems",
+      "Cohere API",
+      "Google Gemini API",
+      "LLM-powered chat",
+      "OCR & document Q&A",
+      "Prompt engineering",
+      "Claude",
+      "GitHub Copilot",
     ],
   },
   {
-    name: "Databases & Data",
-    description: "Managing data at scale with reliability",
+    name: "Databases & Data Modelling",
+    description: "Designing and improving relational and NoSQL data stores",
     skills: [
       "PostgreSQL",
-      "Redis",
+      "MySQL",
       "MongoDB",
       "Oracle",
-      "MySQL",
-      "Caching Strategies",
+      "Relational & NoSQL modelling",
+      "Query optimization",
     ],
   },
   {
-    name: "DevOps & Cloud",
-    description: "Shipping and operating software in production",
+    name: "Architecture & Delivery",
+    description: "Integrating systems and delivering maintainable software",
     skills: [
+      "Microservices",
+      "Event-driven architecture",
+      "Debezium change data capture",
+      "Design systems",
+      "Workflow automation",
       "Docker",
-      "Kubernetes",
-      "Kafka",
       "Git & CI/CD",
-      "Cloud-Native Development",
-      "MS Azure",
+      "Unit & integration testing",
+      "Code reviews",
+      "Agile (Scrum / Kanban)",
     ],
   },
   {
-    name: "Professional Practices",
-    description: "Engineering discipline and team collaboration",
+    name: "Security & Infrastructure",
+    description: "Considering secure handling and reliable operation",
     skills: [
-      "Agile / Scrum",
-      "Code Review",
-      "Technical Documentation",
-      "Test-Driven Development",
-      "Performance Optimization",
+      "Web security",
+      "Authentication & session management",
+      "Access-control fundamentals",
+      "Sensitive-data handling",
+      "Cloud & network security",
+      "Linux",
+      "Windows Server",
     ],
   },
 ];
 
 export const aboutContent = {
-  subtitle: "From Foundation to Innovation",
+  subtitle: "Full-stack engineering, grounded in real product work",
   paragraphs: [
-    "My journey in software development began with intensive training at Cyber Shujaa, where I mastered full-stack development and systems engineering. This foundation prepared me to tackle real-world challenges in enterprise software architecture and distributed systems.",
-    "Starting as an intern at Computer Ways, I gained practical experience across the full technology stack — from database design with PostgreSQL, MongoDB, and Oracle to frontend development with React. This hands-on experience taught me the importance of building robust, scalable solutions from day one.",
-    "Today at E&M Technology House, I architect and build enterprise-grade distributed systems for Bancassurance platforms, designing microservices with Java Spring Boot, implementing event-driven workflows with Kafka, and delivering high-performance applications through modern frontend technologies and cloud-native practices.",
+    "I am a Nairobi-based software engineer who works across the application stack: shaping React, Next.js, and TypeScript experiences; building Java and Spring Boot services; integrating REST APIs; and working with relational and NoSQL databases.",
+    "At E&M Technology House, I contribute to enterprise bancassurance, leasing, and governance, risk, and compliance systems. My work includes bank–insurance API integrations, change-data capture for reporting, a business-user reporting builder, and responsive risk and compliance workflows. The CV also records an insurance platform spanning quotation, underwriting, claims, and customer self-service, with a reported 35% reduction in policy processing time.",
+    "I also build AI-enabled application features, including a homework assistant with Cohere chat, OCR-based image question answering, and M-Pesa subscriptions. I value clear requirements, secure data handling, testable code, and close collaboration with product, security, and compliance teams.",
   ],
   timeline: [
     {
-      period: "April 2025 - Present",
-      description: "Full Stack Software Developer at E&M Technology House",
+      period: "May 2023 – August 2023",
+      description: "Software Developer Intern at Computer Ways",
     },
     {
       period: "2018 - 2024",
-      description: "BSc. Computer Science - Second Class Honours Upper Division",
+      description: "BSc Computer Science, Maseno University — Upper Division",
     },
     {
       period: "2023 - 2024",
-      description: "Cloud and Network Security - Cyber Shujaa",
+      description: "Cloud and Network Security, Cyber Shujaa — Excellent",
     },
   ],
   cards: [
     {
-      title: "Education Excellence",
-      text: "BSc. Computer Science - Upper Division",
-      subtext: "Maseno University (2018-2024)",
+      title: "Education",
+      text: "BSc Computer Science · Maseno University",
+      subtext: "2018–2024 · Second Class Honours, Upper Division",
       highlight: "Upper Division",
     },
     {
       title: "Certifications",
-      text: "PLP Software Development",
-      subtext: "Cloud and Network Security",
-      highlight: "4+ Certificates",
+      text: "PLP Software Development · Cloud & Network Security",
+      subtext: "Cybersecurity Essentials · Linux Foundation LFS250 · AWS Cloud Practitioner (Andela)",
+      highlight: "5 credentials",
     },
     {
-      title: "Community Impact",
-      text: "Generous Givers Family",
-      subtext: "Supporting disadvantaged and vulnerable children",
-      highlight: "Making a Difference",
+      title: "Community",
+      text: "Volunteer Software Developer & Mentor",
+      subtext: "Generous Givers Family · 2023–Present · KICTANet · Computer Society of Kenya · Open source on GitHub",
+      highlight: "Mentoring & service",
     },
   ],
 } as const;

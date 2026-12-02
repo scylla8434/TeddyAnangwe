@@ -25,19 +25,20 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "Teddy Anangwe | Full Stack Software Developer",
+  title: "Teddy Amalemba Anangwe | Full-Stack Software Engineer",
   description:
-    "Full-Stack Software Developer & Solutions Architect specializing in Java Spring Boot, microservices, distributed systems, and modern frontend technologies.",
+    "Full-stack software engineer in Nairobi building React and Next.js interfaces, Java and Spring Boot services, REST API integrations, data-driven enterprise applications, and AI-enabled products.",
   keywords: [
-    "Teddy Anangwe",
-    "Full Stack Developer",
-    "Solutions Architect",
+    "Teddy Amalemba Anangwe",
+    "Full-Stack Software Engineer",
     "Java",
     "Spring Boot",
-    "Microservices",
+    "REST APIs",
     "React",
     "Next.js",
     "TypeScript",
+    "PostgreSQL",
+    "AI applications",
     "Nairobi",
     "Kenya",
   ],
@@ -52,15 +53,15 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "https://teddyanangwe.netlify.app",
     siteName: "Teddy Anangwe Portfolio",
-    title: "Teddy Anangwe | Full Stack Software Developer",
+    title: "Teddy Amalemba Anangwe | Full-Stack Software Engineer",
     description:
-      "Full-Stack Software Developer specializing in enterprise-grade systems, microservices architecture, and modern web applications.",
+      "Full-stack software engineer building enterprise applications, REST API integrations, data-driven systems, and AI-enabled products.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Teddy Anangwe | Full Stack Software Developer",
+    title: "Teddy Amalemba Anangwe | Full-Stack Software Engineer",
     description:
-      "Full-Stack Software Developer specializing in enterprise-grade systems and microservices architecture.",
+      "Full-stack software engineer building enterprise applications, REST API integrations, data-driven systems, and AI-enabled products.",
   },
   robots: {
     index: true,
